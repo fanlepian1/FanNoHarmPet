@@ -1,0 +1,73 @@
+plugins {
+    alias libs.plugins.fabricLoom
+    alias libs.plugins.mavenPublish
+}
+
+version = project.mod_version
+group = project.maven_group
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "fannoharmpet" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+repositories {
+}
+
+dependencies {
+    minecraft libs.minecraft
+    implementation libs.fabricLoader
+
+    implementation libs.fabricApi
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "minecraft_version", libs.versions.minecraft.get()
+    inputs.property "loader_version", libs.versions.fabricLoader.get()
+    filteringCharset "UTF-8"
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version,
+                "minecraft_version": libs.versions.minecraft.get(),
+                "loader_version": libs.versions.fabricLoader.get()
+    }
+}
+
+def targetJavaVersion = 25
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = "UTF-8"
+    if (targetJavaVersion >= 10 || JavaVersion.current().isJava10Compatible()) {
+        it.options.release.set(targetJavaVersion)
+    }
+}
+
+java {
+    def javaVersion = JavaVersion.toVersion(targetJavaVersion)
+    if (JavaVersion.current() < javaVersion) {
+        toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+    }
+}
+
+jar {
+    from("LICENSE.txt") {
+        rename { "${it}_${project.archives_base_name}" }
+    }
+}
+
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            artifactId = project.archives_base_name
+            from components.java
+        }
+    }
+
+    repositories {
+    }
+}

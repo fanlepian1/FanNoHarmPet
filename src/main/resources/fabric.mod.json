@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "fannoharmpet",
+  "version": "${version}",
+  "name": "FanNoHarmPet",
+  "description": "Protect tamed wolves, cats and parrots with per-species game rules.",
+  "authors": [
+    "FanLepian"
+  ],
+  "contact": {
+    "sources": "https://github.com/fanlepian1/FanNoHarmPet"
+  },
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "cn.fancraft.fannoharmpet.Fannoharmpet"
+    ]
+  },
+  "mixins": [
+    "fannoharmpet.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": ">=${minecraft_version} <26.5-",
+    "java": ">=25"
+  }
+}
